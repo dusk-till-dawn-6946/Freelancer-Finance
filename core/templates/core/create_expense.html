@@ -1,0 +1,47 @@
+﻿{% extends 'core/base.html' %}
+
+{% block content %}
+    <h2 class="mb-4">Create New Expense</h2>
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="mb-3">
+                {% if field.label == 'Category' %}
+                    <label class="form-label d-flex justify-content gap-2 align-items-center">
+                        {{ field.label }}
+                        <a href="javascript:void(0)" data-url="{% url 'core:add_expense_category_popup' %}" onclick="openCategoryPopup(this)" title="Add new category">
+                            <i class="bi bi-plus-circle text-primary fs-5"></i> 
+                        </a>
+                    </label>
+                    {{ field }}
+                {% else %}
+                    <label class="form-label">{{ field.label }}</label>
+                    {{ field }}
+                {% endif %} 
+                {% if field.errors %}
+                    <div class="text-danger small">{{ field.errors }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <div class="d-flex justify-content-end gap-3">
+            <a href="{% url 'core:expense_list' %}" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-success">
+                <i class="bi bi-plus-circle"></i> Save Expense
+            </button>
+        </div>
+    </form>
+
+    <script>
+        function openCategoryPopup(triggeringLink) {
+            const url = triggeringLink.getAttribute('data-url');
+            const win = window.open(url, "_blank", "height=400,width=500,resizable=yes,scrollbars=yes");
+            win.focus();
+        }
+    
+        function dismissAddCategoryPopup(pk, name) {
+            const select = document.getElementById("{{ form.category.id_for_label }}");
+            const option = new Option(name, pk, true, true);
+            select.add(option);
+        }
+    </script>
+{% endblock %}

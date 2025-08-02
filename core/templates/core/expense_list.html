@@ -1,0 +1,60 @@
+﻿{% extends 'core/base.html' %}
+
+{% block content %}
+    <div class="container mt-4">
+        <div class="container mt-4">
+            <div class="row align-items-center mb-3">
+                <div class="col">
+                    <h2 class="mb-0">Expenses</h2>
+                </div>
+                <div class="col text-end">
+                    <a href="{% url 'core:create_expense' %}" class="btn btn-primary"><strong>+</strong> New Expense</a>
+                </div>
+            </div>
+        </div>
+
+        {% if filtered_category %}
+            <div class="alert alert-info d-flex justify-content-between align-items-center">
+                <span>
+                  Showing expenses under: <strong>{{ filtered_category.name }}</strong>
+                </span>
+                <a href="{% url 'core:expense_list' %}" class="btn btn-sm btn-outline-secondary">Clear Filter</a>
+            </div>
+        {% endif %}
+        <table class="table table-bordered table-hover">
+            <thead class="table-active">
+            <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Amount (₹)</th>
+                <th>Date</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for expense in expenses %}
+                <tr>
+                    <td>{{ expense.name }}</td>
+                    <td>
+                        <a href="{% url 'core:expense_by_category' expense.category.id %}" class="text-decoration-none text-primary">
+                            {{ expense.category.name }}
+                        </a>
+                    </td>
+                    <td>{{ expense.description }}</td>
+                    <td>{{ expense.amount }}</td>
+                    <td>{{ expense.date }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="text-center">No expenses yet.</td></tr>
+            {% endfor %}
+            </tbody>
+            <tfoot>
+            <tr>
+                <td colspan="3"><strong>Total</strong></td>
+                <td><strong>₹{{ total_amount }}</strong></td>
+                <td colspan="1"></td>
+            </tr>
+            </tfoot>
+        </table>
+    </div>
+{% endblock %}
